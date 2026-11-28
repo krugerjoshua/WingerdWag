@@ -1,6 +1,6 @@
 import { ERROR_MESSAGES } from '../content/errorMessages'
 import type { DiagnosisService } from './diagnosisService'
-import type { Diagnosis, DiagnosisResult, ErrorCode } from '../types/diagnosis'
+import type { DetectedCondition, Diagnosis, DiagnosisResult, ErrorCode } from '../types/diagnosis'
 
 function isErrorCode(value: string): value is ErrorCode {
   return Object.hasOwn(ERROR_MESSAGES, value)
@@ -70,6 +70,26 @@ export const mockDiagnosisService: DiagnosisService = {
     if (scenario && isErrorCode(scenario)) {
       return { ok: false, error: { code: scenario, message: ERROR_MESSAGES[scenario] } }
     }
-    return { ok: true, data: sampleDiagnosis(scenario !== 'notgrape') }
+    const base = sampleDiagnosis(scenario !== 'notgrape')
+
+    if (scenario === 'nocondition') {
+      return {
+        ok: true,
+        data: { ...base, conditions: [], actionSteps: [], precautions: [], treatments: [] },
+      }
+    }
+    if (scenario === 'unclear') {
+      return {
+        ok: true,
+        data: {
+          ...base,
+          conditions: base.conditions.map(
+            (c): DetectedCondition => ({ ...c, category: 'unclear', severity: 'unclear' }),
+          ),
+          treatments: [],
+        },
+      }
+    }
+    return { ok: true, data: base }
   },
 }
