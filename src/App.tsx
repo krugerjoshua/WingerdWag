@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { DisclaimerGate } from "./components/DisclaimerGate";
 import { ErrorView } from "./components/ErrorView";
 import { ImageUpload } from "./components/ImageUpload";
@@ -9,6 +9,13 @@ import { reset, runDiagnosis } from "./store/diagnosisSlice";
 import { useAppDispatch, useAppSelector } from "./store/hooks";
 
 function App() {
+    useEffect(() => {
+        fetch("/api/health")
+            .then((r) => r.json())
+            .then(console.log)
+            .catch(console.error);
+    }, []);
+    
     const dispatch = useAppDispatch();
     const { status, diagnosis, error } = useAppSelector((s) => s.diagnosis);
     const [image, setImage] = useState<PreparedImage | null>(null);
