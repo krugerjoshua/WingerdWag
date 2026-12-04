@@ -10,6 +10,7 @@ export function ImageUpload({ onPrepared }: Props) {
     const [error, setError] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
     const [dragging, setDragging] = useState(false);
+    const [info, setInfo] = useState<string | null>(null)
 
     // Revoke the old object URL when it changes or the component unmounts.
     useEffect(() => {
@@ -26,6 +27,7 @@ export function ImageUpload({ onPrepared }: Props) {
 
         if (!result.ok) {
             setError(result.message);
+            setInfo(null);
             setPreview(null);
             onPrepared(null);
             return;
@@ -91,6 +93,7 @@ export function ImageUpload({ onPrepared }: Props) {
                     className="mt-4 w-full rounded-lg"
                 />
             )}
+            {info && <p className="mt-2 text-xs text-stone-500">{info}</p>}
         </div>
     );
 }
